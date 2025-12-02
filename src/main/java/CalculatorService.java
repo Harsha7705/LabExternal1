@@ -1,14 +1,21 @@
-import java.util.ResourceBundle;
+public class CalculatorService {
 
-public class UserValidation {
-			public boolean check(String inSname,String inPSW)
-			{
-				ResourceBundle rb=ResourceBundle.getBundle("config");
-				String sname=rb.getString("sname");
-				String psw=rb.getString("psw");
-				if(inSname.equalsIgnoreCase(sname) && inPSW.equals(psw))
-					return true;
-				else
-					return false;
-			}
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public int subtract(int a, int b) {
+        return a - b;
+    }
+
+    public int multiply(int a, int b) {
+        return a * b;
+    }
+
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("Cannot divide by zero!");
+        }
+        return a / b;
+    }
 }
